@@ -1,6 +1,6 @@
 <section class='am-hero'>
   <span class='am-img'></span>
-  <button class='am-button'> Click </button>
+  <button class='am-button'> Hover </button>
   <aside class='am-aside'></aside>
 </section>
 
@@ -15,6 +15,7 @@
     display: flex;
     flex-wrap: wrap;
     place-content: center;
+    overflow: hidden;
     anchor-scope: --reference;
   }
 
@@ -29,9 +30,13 @@
     isolation: isolate;
     z-index: 1;
     anchor-name: --reference;
+    transition: opacity 300ms ease-in-out;
+
+    &:hover {
+      opacity: 0;
+    }
 
     &:hover ~ .am-aside {
-      background-color: #0f02;
       anchor-name: --reference;
     }
   }
@@ -43,18 +48,16 @@
     background-size: cover;
     background-attachment: fixed;
     position-anchor: --reference;
-    /* position-area: center; */
     border-radius: 1vmax;
-    min-width: 50px;
-    min-height: 50px;
     width: anchor-size(width);
     height: anchor-size(height);
-    
     top: anchor(top);
     left: anchor(left);
     transition:
       top 300ms ease-in-out,
-      left 300ms ease-in-out;
+      left 300ms ease-in-out,
+      width 300ms ease-in-out,
+      height 300ms ease-in-out;
   }
 
   .am-aside {
@@ -63,8 +66,6 @@
     pointer-events: none;
     border: var(--border);
     background-color: transparent;
-
-    
-    translate: 80px;
+    translate: 20vmax -3vmax;
   }
 </style>
