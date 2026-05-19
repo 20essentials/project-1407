@@ -1,0 +1,64 @@
+---
+import { baseUrl } from '@/utils/functions';
+---
+
+<section class='am-hero'>
+  <img class='am-img' src={baseUrl('/assets/img.avif')} alt='Image' />
+  <button class='am-button'> Click </button>
+  <aside class='am-aside'></aside>
+</section>
+
+<style>
+  .am-hero {
+    --border: 0.1vmax solid #fffa;
+    width: 100%;
+    height: 100vh;
+    background-image: url('/assets/hero.avif');
+    background-size: cover;
+    gap: 0.75vmax;
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center;
+  }
+
+  .am-button {
+    width: 16vmax;
+    height: 4vmax;
+    border-radius: 1vmax;
+    overflow: hidden;
+    border: var(--border);
+    color: #fff;
+    /* isolation: isolate; */
+    font-size: 1.3vmax;
+    position: relative;
+    z-index: 2;
+    anchor-name: --reference;
+  }
+
+  .am-img {
+    background-color: red;
+    object-fit: cover;
+    position: absolute;
+    position-anchor: --reference;
+    position-area: center;
+    width: 16vmax;
+    height: 4vmax;
+    border-radius: 1vmax;
+    z-index: 1;
+    /* top: anchor(top);
+    left: anchor(left);
+    right: anchor(right);
+    bottom: anchor(bottom); */
+  }
+
+  .am-aside {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 30vmax;
+    height: 30vmax;
+    border: var(--border);
+    pointer-events: none;
+  }
+</style>
