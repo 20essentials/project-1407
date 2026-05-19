@@ -1,14 +1,14 @@
----
-import { baseUrl } from '@/utils/functions';
----
-
 <section class='am-hero'>
-  <aside class='am-aside' id='am-aside' popover='auto'></aside>
-  <img class='am-img' src={baseUrl('/assets/img.avif')} alt='Image' />
+  <span class='am-img'></span>
   <button class='am-button' popovertarget='am-aside'> Click </button>
+  <aside class='am-aside' id='am-aside' popover='auto'></aside>
 </section>
 
+
 <style>
+  body {
+    /* anchor-scope: --reference; */
+  }
   .am-hero {
     --border: 0.1vmax solid #fffa;
     width: 100%;
@@ -19,7 +19,7 @@ import { baseUrl } from '@/utils/functions';
     display: flex;
     flex-wrap: wrap;
     place-content: center;
-    /* anchor-scope: --reference; */
+    
   }
 
   .am-button {
@@ -31,17 +31,23 @@ import { baseUrl } from '@/utils/functions';
     color: #fff;
     font-size: 1.3vmax;
     z-index: 1;
-    /* anchor-name: --reference; */
+    anchor-name: --reference;
   }
 
   .am-img {
     object-fit: cover;
     position: absolute;
+    background: url('/assets/img.avif');
+    background-size: cover;
+    background-attachment: fixed;
     position-anchor: --reference;
     /* position-area: center; */
     border-radius: 1vmax;
+    min-width: 50px;
+    min-height: 50px;
     width: anchor-size(width);
     height: anchor-size(height);
+    isolation: isolate;
     top: anchor(top);
     left: anchor(left);
     transition:
@@ -59,13 +65,14 @@ import { baseUrl } from '@/utils/functions';
     border: var(--border);
     pointer-events: none;
     background-color: transparent;
+    anchor-name: --reference;
+
+/*     &:not(:popover-open) ~ .am-button {
+      anchor-name: --reference;
+    }
 
     &:popover-open {
       anchor-name: --reference;
-    }
-
-    &:not(:popover-open) ~ .am-button {
-      anchor-name: --reference;
-    }
+    } */
   }
 </style>
