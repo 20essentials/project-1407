@@ -1,14 +1,10 @@
 <section class='am-hero'>
   <span class='am-img'></span>
-  <button class='am-button' popovertarget='am-aside'> Click </button>
-  <aside class='am-aside' id='am-aside' popover='auto'></aside>
+  <button class='am-button'> Click </button>
+  <aside class='am-aside'></aside>
 </section>
 
-
 <style>
-  body {
-    /* anchor-scope: --reference; */
-  }
   .am-hero {
     --border: 0.1vmax solid #fffa;
     width: 100%;
@@ -19,7 +15,7 @@
     display: flex;
     flex-wrap: wrap;
     place-content: center;
-    
+    anchor-scope: --reference;
   }
 
   .am-button {
@@ -30,8 +26,14 @@
     border: var(--border);
     color: #fff;
     font-size: 1.3vmax;
+    isolation: isolate;
     z-index: 1;
     anchor-name: --reference;
+
+    &:hover ~ .am-aside {
+      background-color: #0f02;
+      anchor-name: --reference;
+    }
   }
 
   .am-img {
@@ -47,7 +49,7 @@
     min-height: 50px;
     width: anchor-size(width);
     height: anchor-size(height);
-    isolation: isolate;
+    
     top: anchor(top);
     left: anchor(left);
     transition:
@@ -56,23 +58,13 @@
   }
 
   .am-aside {
-    /* position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%); */
     width: 30vmax;
     height: 30vmax;
-    border: var(--border);
     pointer-events: none;
+    border: var(--border);
     background-color: transparent;
-    anchor-name: --reference;
 
-/*     &:not(:popover-open) ~ .am-button {
-      anchor-name: --reference;
-    }
-
-    &:popover-open {
-      anchor-name: --reference;
-    } */
+    
+    translate: 80px;
   }
 </style>
